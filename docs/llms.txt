@@ -1,0 +1,16 @@
+# hood-traders (robinhood-chain-trading-bot)
+
+> Autonomous trading agents for Robinhood Chain (chain ID 4663): launch-sniper, momentum, premium-watch and an optional LLM strategist, with a fail-closed risk engine, kill switch, SQLite decision journal and live dashboard. Paper mode by default. This repository is robinhood-chain-trading-bot; the npm package is hood-traders.
+
+## Pages
+
+- [Home](https://nirholas.github.io/robinhood-chain-trading-bot/): what it is, live chain data, strategies, FAQ
+- [Quickstart](https://nirholas.github.io/robinhood-chain-trading-bot/quickstart.html): run the fleet in paper mode, go live, kill switch
+- [Strategies](https://nirholas.github.io/robinhood-chain-trading-bot/strategies.html): entry and exit rules, defaults and failure modes of each strategy
+- [Architecture](https://nirholas.github.io/robinhood-chain-trading-bot/architecture.html): observe, decide, simulate, risk-check, execute, journal
+
+## Source
+
+- [README](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md): install, configuration, FAQ and which npm package matches which repository
+- [Full text for LLMs](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/llms-full.txt)
+- [Repository](https://github.com/nirholas/robinhood-chain-trading-bot)

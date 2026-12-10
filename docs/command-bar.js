@@ -1,9 +1,9 @@
-// command-bar.js — a real, working fuzzy jump-to palette. No framework, no
+// command-bar.js: a real, working fuzzy jump-to palette. No framework, no
 // build step, no dependency. Every entry below is a real anchor or page
-// inside this docs/ folder (or the real GitHub repo) — nothing decorative.
+// inside this docs/ folder (or the real GitHub repo): nothing decorative.
 // Progressive enhancement: the bar itself is display:none until this script
 // runs (see terminal.css `html.js .cmdbar`), so a no-JS visitor never sees a
-// dead input — they use the always-visible tabline and in-page anchor links
+// dead input: they use the always-visible tabline and in-page anchor links
 // instead (see each page's <nav class="tabline">).
 
 const MANIFEST = [
@@ -26,8 +26,8 @@ const MANIFEST = [
   { group: 'quickstart', label: 'kill switch', href: 'quickstart.html#kill-switch', kw: 'kill switch halt stop sigint sigterm curl api' },
   { group: 'quickstart', label: 'going live (real funds)', href: 'quickstart.html#going-live', kw: 'live real funds private key trade env' },
   { group: 'quickstart', label: 'tune a strategy', href: 'quickstart.html#tune-a-strategy', kw: 'tune configure params strategy edit main.ts' },
-  { group: 'external', label: 'GitHub — source repository', href: 'https://github.com/nirholas/robinhood-chain-trading-bot', kw: 'github repo source code repository' },
-  { group: 'external', label: 'README — full docs & disclaimer', href: 'https://github.com/nirholas/robinhood-chain-trading-bot#readme', kw: 'readme docs full disclaimer license' },
+  { group: 'external', label: 'GitHub: source repository', href: 'https://github.com/nirholas/robinhood-chain-trading-bot', kw: 'github repo source code repository' },
+  { group: 'external', label: 'README: full docs & disclaimer', href: 'https://github.com/nirholas/robinhood-chain-trading-bot#readme', kw: 'readme docs full disclaimer license' },
 ]
 
 // Subsequence fuzzy match: every query char must appear in order in the

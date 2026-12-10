@@ -1,17 +1,17 @@
-// Live ticker — raw JSON-RPC calls straight from the browser to the public
+// Live ticker: raw JSON-RPC calls straight from the browser to the public
 // Robinhood Chain mainnet RPC. No SDK bundle, no server: this is the same
 // read-only capability any client of the chain has. Two calls:
-//   1. eth_blockNumber           — chain liveness
-//   2. eth_call latestRoundData  — AAPL's Chainlink feed, decoded by hand
+//   1. eth_blockNumber          : chain liveness
+//   2. eth_call latestRoundData : AAPL's Chainlink feed, decoded by hand
 //
 // Renders into the fixed ticker-tape strip pinned under the tabline on every
-// page (see terminal.css .tickertape). The strip is display:contents-free —
+// page (see terminal.css .tickertape). The strip is display:contents-free,
 // this script just fills #ticker-track twice back-to-back so the CSS marquee
 // animation (translateX -50%) loops seamlessly.
 
 const RPC_URL = 'https://rpc.mainnet.chain.robinhood.com'
 const AAPL_FEED = '0x6B22A786bAa607d76728168703a39Ea9C99f2cD0'
-// keccak256("latestRoundData()")[:4] — Chainlink AggregatorV3Interface selector.
+// keccak256("latestRoundData()")[:4]: Chainlink AggregatorV3Interface selector.
 const LATEST_ROUND_DATA_SELECTOR = '0xfeaf968c'
 
 async function rpc(method, params) {

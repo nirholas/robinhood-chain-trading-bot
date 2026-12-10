@@ -2,7 +2,7 @@
 // `npm run capture-session` / the ≥30-minute paper-mode soak run against live
 // mainnet data) and renders it as a session log. Designed-empty state when no
 // session has been captured into docs/ yet, and a plain-language fallback if
-// fetch() can't reach session.json at all (e.g. opened via file:// — some
+// fetch() can't reach session.json at all (e.g. opened via file://: some
 // browsers block same-origin fetch for local files; this is a real, honest
 // failure mode, not swallowed silently).
 
@@ -57,7 +57,7 @@ async function render() {
       No captured session loaded. Run <code>npm run capture-session</code> (a live-mainnet paper
       soak, see <a href="architecture.html">Architecture</a>) and copy its <code>session.json</code>
       output into <code>docs/</code> to populate this section. If you're viewing this file directly
-      from disk (<code>file://</code>), some browsers also block local <code>fetch()</code> calls —
+      from disk (<code>file://</code>), some browsers also block local <code>fetch()</code> calls,
       serve <code>docs/</code> over any static HTTP server to see the captured run below.
     </div>`
     journalEl.innerHTML = ''

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.replace('no-js', 'js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>hood-traders — autonomous trading agents for Robinhood Chain</title>
-  <meta name="description" content="A framework and runnable fleet of autonomous agents that trade Robinhood Chain memecoins and watch Stock Token premium/discount — including an optional bring-your-own-key LLM strategist (Claude, OpenAI, Groq, or OpenRouter). Real risk caps, real signed swaps, live decision journal.">
+  <title>hood-traders: autonomous trading agents for Robinhood Chain</title>
+  <meta name="description" content="A framework and runnable fleet of autonomous agents that trade Robinhood Chain memecoins and watch Stock Token premium/discount, including an optional bring-your-own-key LLM strategist (Claude, OpenAI, Groq, or OpenRouter). Real risk caps, real signed swaps, live decision journal.">
   <link rel="canonical" href="https://nirholas.github.io/robinhood-chain-trading-bot/">
-  <meta property="og:title" content="hood-traders — autonomous trading agents for Robinhood Chain">
+  <meta property="og:title" content="hood-traders: autonomous trading agents for Robinhood Chain">
   <meta property="og:description" content="A framework and runnable fleet of autonomous agents that trade Robinhood Chain memecoins and watch Stock Token premium/discount. Real risk caps, real signed swaps, live decision journal.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nirholas.github.io/robinhood-chain-trading-bot/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="hood-traders — autonomous trading agents for Robinhood Chain">
+  <meta name="twitter:title" content="hood-traders: autonomous trading agents for Robinhood Chain">
   <meta name="twitter:description" content="A framework and runnable fleet of autonomous agents that trade Robinhood Chain memecoins and watch Stock Token premium/discount. Real risk caps, real signed swaps, live decision journal.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%230a0a0a'%2F%3E%3Cpath%20d%3D'M7%2C10L15%2C16L7%2C22'%20stroke%3D'%23f2f2f2'%20stroke-width%3D'3'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Crect%20x%3D'18'%20y%3D'19'%20width%3D'9'%20height%3D'3'%20fill%3D'%23f2f2f2'%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="terminal.css">
@@ -28,6 +28,54 @@
     "runtimePlatform": "Node.js",
     "license": "https://github.com/nirholas/robinhood-chain-trading-bot/blob/main/LICENSE",
     "author": { "@type": "Person", "name": "nirholas", "url": "https://x.com/nichxbt" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is hood-traders?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A TypeScript framework plus a runnable fleet of autonomous trading agents for Robinhood Chain (chain ID 4663; testnet 46630). The default fleet runs launch-sniper, momentum and premium-watch, plus llm-strategist when an LLM provider is configured. Each agent is a strategy, a wallet, a risk budget and a journal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it trade real money by default?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The default is paper mode: fills are simulated against live Chainlink prices and live Uniswap v3 quotes, and nothing is signed. Live mode needs HOOD_TRADERS_LIVE=1 and a valid ROBINHOOD_CHAIN_PRIVATE_KEY. If either is missing, the fleet stays in paper mode."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What risk limits does it enforce?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Per agent: a position cap of 50 USDG per token, a daily spend cap of 100 USDG, a slippage bound of 100 bps and a 60 second cooldown. Fleet-wide: 250 USDG of spend per UTC day. The risk engine checks every order after simulation and before execution, and refuses on any check it cannot satisfy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Press Ctrl-C (SIGINT) or send SIGTERM, create the KILL file (path set by KILL_FILE), or POST /api/kill to the dashboard port. Any one halts new orders for every agent. It does not sell existing positions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is npx hood-traders the same code as the robinhood-chain-trading-bot repository?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not entirely. npm version 0.2.0 was built from this repository. The current latest, 0.2.1, matches the sibling robinhood-chain-traders repository, which has three strategies and no llm-strategist. Clone this repository to run the code documented here."
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -47,7 +95,7 @@
     <span class="tickertape__label">live//</span>
     <div class="tickertape__viewport">
       <div class="tickertape__track" id="ticker-track">
-        <span class="tickertape__item">connecting to rpc.mainnet.chain.robinhood.com… (ticker requires JavaScript — see below)</span>
+        <span class="tickertape__item">connecting to rpc.mainnet.chain.robinhood.com… (ticker requires JavaScript, see below)</span>
       </div>
     </div>
   </section>
@@ -59,11 +107,11 @@
         <span class="badge">robinhood chain 4663 / 46630</span>
         <span class="badge">source on github</span>
       </div>
-      <h1>Autonomous agents that trade Robinhood Chain — with real risk caps and a live decision journal.</h1>
+      <h1>Autonomous agents that trade Robinhood Chain, with real risk caps and a live decision journal.</h1>
       <p class="lede">
         A framework + runnable fleet: strategy + wallet + risk budget + journal. Every tick observes
         live market data, simulates the fill with a real Uniswap v3 <code>eth_call</code>, checks
-        every risk cap before anything executes, and journals the decision — trade or refusal —
+        every risk cap before anything executes, and journals the decision, trade or refusal,
         into SQLite. Four honest strategies ship out of the box, including an optional
         bring-your-own-key LLM strategist.
       </p>
@@ -79,9 +127,9 @@
       <h2 id="live-heading">Live from Robinhood Chain mainnet</h2>
       <p>
         The ticker tape pinned under the tab strip at the top of this page calls the public RPC
-        directly from your browser right now — no server, no SDK bundle, just a raw JSON-RPC POST.
+        directly from your browser right now: no server, no SDK bundle, just a raw JSON-RPC POST.
         It's the same chain the fleet trades on: current block height on 4663, and AAPL's Chainlink
-        feed decoded by hand from a raw <code>eth_call</code>. Open the browser console — there's
+        feed decoded by hand from a raw <code>eth_call</code>. Open the browser console: there's
         nothing hidden, <code>docs/live-ticker.js</code> is the entire client.
       </p>
     </section>
@@ -89,12 +137,12 @@
     <section id="session" aria-labelledby="session-heading">
       <h2 id="session-heading">A captured paper session</h2>
       <p>
-        The numbers below are a real ≥30-minute paper-mode run against live mainnet data — not a
+        The numbers below are a real ≥30-minute paper-mode run against live mainnet data, not a
         mockup. <strong>Paper mode</strong>: every fill is simulated against the real Uniswap v3
         quote, no funds moved. See the full methodology in <a href="architecture.html">Architecture</a>.
       </p>
       <div id="session-summary" class="stat-log">
-        <div class="state-block">Session data loads from <code>session.json</code> after a captured run — see <code>scripts/capture-session.mjs</code> in the repo.</div>
+        <div class="state-block">Session data loads from <code>session.json</code> after a captured run; see <code>scripts/capture-session.mjs</code> in the repo.</div>
       </div>
       <h3>Decision journal excerpt</h3>
       <div id="session-journal" class="journal"></div>
@@ -107,7 +155,7 @@
           <div class="panel-item__head"><a href="strategies.html#launch-sniper">launch-sniper</a></div>
           <p class="edge">Enter new launchpad coins that clear round-trip + deployer-concentration filters, exit on TP/stop/time.</p>
           <ul>
-            <li>Most new launches go to zero — negative-carry unless winners cover losers</li>
+            <li>Most new launches go to zero; negative-carry unless winners cover losers</li>
             <li>Honeypots can toggle a sell tax after entry</li>
           </ul>
         </div>
@@ -116,34 +164,48 @@
           <p class="edge">Volume+price breakouts on already-graduated (liquid) tokens, trailing-stop exits.</p>
           <ul>
             <li>Breakouts on thin pools are trivially fakeable</li>
-            <li>No edge in a flat or declining market — trend-only by design</li>
+            <li>No edge in a flat or declining market; trend-only by design</li>
           </ul>
         </div>
         <div class="panel-item">
           <div class="panel-item__head"><a href="strategies.html#premium-watch">premium-watch</a></div>
-          <p class="edge">Tracks Chainlink-vs-DEX spread on Stock Tokens. <strong>Alerts-only by default</strong> — trading needs explicit eligibility.</p>
+          <p class="edge">Tracks Chainlink-vs-DEX spread on Stock Tokens. <strong>Alerts-only by default</strong>: trading needs explicit eligibility.</p>
           <ul>
-            <li>A premium can be correct — fading it loses on purpose</li>
-            <li>No shorting primitive — only discounts are ever tradeable</li>
+            <li>A premium can be correct; fading it loses on purpose</li>
+            <li>No shorting primitive: only discounts are ever tradeable</li>
           </ul>
         </div>
         <div class="panel-item">
           <div class="panel-item__head"><a href="strategies.html#llm-strategist">llm-strategist</a> <span class="badge">optional</span></div>
-          <p class="edge">Bring your own key (Claude, OpenAI, Groq, or OpenRouter) — an LLM weighs the same on-chain signals launch-sniper checks mechanically, holistically instead of against fixed cutoffs.</p>
+          <p class="edge">Bring your own key (Claude, OpenAI, Groq, or OpenRouter): an LLM weighs the same on-chain signals launch-sniper checks mechanically, holistically instead of against fixed cutoffs.</p>
           <ul>
             <li>Disabled unless <code>HOOD_LLM_PROVIDER</code> + <code>HOOD_LLM_API_KEY</code> are set</li>
-            <li>Stated confidence is not calibrated probability — trades exactly like a rule when it clears the bar</li>
+            <li>Stated confidence is not calibrated probability; trades exactly like a rule when it clears the bar</li>
           </ul>
         </div>
       </div>
       <p><a href="strategies.html">Full strategy docs, one at a time →</a></p>
     </section>
 
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FAQ</h2>
+      <h3>What is hood-traders?</h3>
+      <p>A TypeScript framework plus a runnable fleet of autonomous trading agents for Robinhood Chain (chain ID 4663; testnet 46630). The default fleet runs launch-sniper, momentum and premium-watch, plus llm-strategist when an LLM provider is configured. Each agent is a strategy, a wallet, a risk budget and a journal.</p>
+      <h3>Does it trade real money by default?</h3>
+      <p>No. The default is paper mode: fills are simulated against live Chainlink prices and live Uniswap v3 quotes, and nothing is signed. Live mode needs HOOD_TRADERS_LIVE=1 and a valid ROBINHOOD_CHAIN_PRIVATE_KEY. If either is missing, the fleet stays in paper mode.</p>
+      <h3>What risk limits does it enforce?</h3>
+      <p>Per agent: a position cap of 50 USDG per token, a daily spend cap of 100 USDG, a slippage bound of 100 bps and a 60 second cooldown. Fleet-wide: 250 USDG of spend per UTC day. The risk engine checks every order after simulation and before execution, and refuses on any check it cannot satisfy.</p>
+      <h3>How do I stop it?</h3>
+      <p>Press Ctrl-C (SIGINT) or send SIGTERM, create the KILL file (path set by KILL_FILE), or POST /api/kill to the dashboard port. Any one halts new orders for every agent. It does not sell existing positions.</p>
+      <h3>Is npx hood-traders the same code as the robinhood-chain-trading-bot repository?</h3>
+      <p>Not entirely. npm version 0.2.0 was built from this repository. The current latest, 0.2.1, matches the sibling robinhood-chain-traders repository, which has three strategies and no llm-strategist. Clone this repository to run the code documented here.</p>
+    </section>
+
     <div id="risk-disclaimer" class="callout callout--danger">
       <span class="callout__label">risk disclaimer</span>
       <p>
         This software can autonomously sign and broadcast real transactions with real funds in live
-        mode. Trading is risky — most new memecoin launches go to zero. Paper mode is the default
+        mode. Trading is risky: most new memecoin launches go to zero. Paper mode is the default
         and touches no funds. Read the full disclaimer in the
         <a href="https://github.com/nirholas/robinhood-chain-trading-bot#readme" target="_blank" rel="noopener">README</a>
         before funding a wallet.

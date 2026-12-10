@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   terminal.css — hood-traders docs
+   terminal.css: hood-traders docs
    True monochrome design system. Zero hue, anywhere. Severity/state is
    communicated with weight, borders, brackets and glyphs, never color.
    ───────────────────────────────────────────────────────────────────────── */
@@ -39,7 +39,7 @@ body {
   position: relative;
 }
 
-/* subtle scanline + vignette texture — decorative, never blocks input */
+/* subtle scanline + vignette texture: decorative, never blocks input */
 body::before {
   content: '';
   position: fixed;

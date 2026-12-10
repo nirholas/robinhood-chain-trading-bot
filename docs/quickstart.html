@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.replace('no-js', 'js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quickstart — hood-traders</title>
+  <title>hood-traders quickstart</title>
   <meta name="description" content="Run your own hood-traders fleet in 5 minutes, paper mode, zero config. Plus Docker, the kill switch, and going live with real funds.">
   <link rel="canonical" href="https://nirholas.github.io/robinhood-chain-trading-bot/quickstart.html">
-  <meta property="og:title" content="Quickstart — hood-traders">
+  <meta property="og:title" content="hood-traders quickstart">
   <meta property="og:description" content="Run your own hood-traders fleet in 5 minutes, paper mode, zero config. Plus Docker, the kill switch, and going live with real funds.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nirholas.github.io/robinhood-chain-trading-bot/quickstart.html">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Quickstart — hood-traders">
+  <meta name="twitter:title" content="hood-traders quickstart">
   <meta name="twitter:description" content="Run your own hood-traders fleet in 5 minutes, paper mode, zero config.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%230a0a0a'%2F%3E%3Cpath%20d%3D'M7%2C10L15%2C16L7%2C22'%20stroke%3D'%23f2f2f2'%20stroke-width%3D'3'%20fill%3D'none'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Crect%20x%3D'18'%20y%3D'19'%20width%3D'9'%20height%3D'3'%20fill%3D'%23f2f2f2'%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="terminal.css">
@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "hood-traders",
-    "description": "Run a hood-traders autonomous trading fleet for Robinhood Chain in paper mode in five minutes: clone, install, build, run — zero wallet, zero key required.",
+    "description": "Run a hood-traders autonomous trading fleet for Robinhood Chain in paper mode in five minutes: clone, install, build, run. No wallet and no key required.",
     "url": "https://nirholas.github.io/robinhood-chain-trading-bot/quickstart.html",
     "codeRepository": "https://github.com/nirholas/robinhood-chain-trading-bot",
     "programmingLanguage": "TypeScript",
@@ -54,13 +54,13 @@
 
   <div class="wrap">
     <h1>Run your own fleet in 5 minutes</h1>
-    <p class="lede">Paper mode by default — simulates fills against live market data, moves no real funds, needs no wallet or key.</p>
+    <p class="lede">Paper mode is the default: it simulates fills against live market data, moves no real funds, and needs no wallet or key.</p>
 
     <h2>1. Clone and install</h2>
     <p>
       <code>hood-traders</code> depends on <a href="https://www.npmjs.com/package/hoodchain">hoodchain</a>,
-      the Robinhood Chain TypeScript SDK, as a normal published npm dependency — <code>npm install</code>
-      resolves it from the registry like any other package, no sibling checkout required.
+      the Robinhood Chain TypeScript SDK, as a normal published npm dependency. <code>npm install</code>
+      resolves it from the registry like any other package; no sibling checkout is required.
     </p>
     <pre><code>git clone https://github.com/nirholas/robinhood-chain-trading-bot.git
 cd robinhood-chain-trading-bot
@@ -71,21 +71,21 @@ npm run build</code></pre>
     <p>
       Clone <a href="https://github.com/nirholas/robinhood-chain-sdk">robinhood-chain-sdk</a> as a
       sibling and point <code>package.json</code>'s <code>hoodchain</code> dependency at
-      <code>file:../robinhood-chain-sdk</code> for local iteration — revert to the published semver
+      <code>file:../robinhood-chain-sdk</code> for local iteration; revert to the published semver
       (<code>^0.1.1</code>) before shipping.
     </p>
 
     <h2>2. Run the fleet</h2>
     <pre><code>npm run fleet</code></pre>
-    <p>Open <a href="http://localhost:4670">http://localhost:4670</a> — the dashboard is live immediately: fleet equity, per-agent positions, and the decision journal streaming from real mainnet ticks.</p>
+    <p>Open <a href="http://localhost:4670">http://localhost:4670</a>: the dashboard is live immediately: fleet equity, per-agent positions, and the decision journal streaming from real mainnet ticks.</p>
 
     <h2 id="docker">Or: Docker, zero local Node needed</h2>
     <pre><code>cd robinhood-chain-trading-bot
 docker compose up --build</code></pre>
-    <p>Same result, paper mode, zero configuration. The build context is self-contained — <code>hoodchain</code> resolves from npm inside the image, same as the local install above.</p>
+    <p>Same result, paper mode, zero configuration. The build context is self-contained: <code>hoodchain</code> resolves from npm inside the image, same as the local install above.</p>
 
     <h2 id="kill-switch">Try the kill switch</h2>
-    <p>Three independent triggers, all wired the same way — any one halts new orders across every agent immediately. It never force-sells; it only stops taking on new risk.</p>
+    <p>Three independent triggers, all wired the same way: any one halts new orders across every agent immediately. It never force-sells; it only stops taking on new risk.</p>
     <pre><code># 1. Ctrl-C the process (SIGINT), or `docker compose stop` (SIGTERM)
 
 # 2. drop the kill file
@@ -108,10 +108,10 @@ curl -X POST http://localhost:4670/api/kill</code></pre>
 #   HOOD_TRADERS_LIVE=1
 #   ROBINHOOD_CHAIN_PRIVATE_KEY=0x...
 npm run fleet</code></pre>
-    <p>Both <code>HOOD_TRADERS_LIVE=1</code> and a valid key are required — missing either keeps you in paper mode. Every risk cap in <code>.env.example</code> applies identically in live mode.</p>
+    <p>Both <code>HOOD_TRADERS_LIVE=1</code> and a valid key are required; missing either keeps you in paper mode. Every risk cap in <code>.env.example</code> applies identically in live mode.</p>
     <p>
       <strong>Stock Token trading</strong> additionally requires <code>HOOD_STOCK_TOKEN_ELIGIBLE=true</code>
-      in <code>.env</code> — an explicit affirmation that you are not a US/Canada/UK/Switzerland person,
+      in <code>.env</code>, an explicit affirmation that you are not a US/Canada/UK/Switzerland person,
       per the legal restriction on these tokenized debt securities (issuer: Robinhood Assets (Jersey)
       Ltd). Without it, <code>premium-watch</code> stays alerts-only and any Stock Token swap attempt
       throws <code>StockTokenEligibilityError</code>. Memecoin trading (<code>launch-sniper</code>,
@@ -119,7 +119,7 @@ npm run fleet</code></pre>
     </p>
 
     <h2 id="tune-a-strategy">Tune a strategy</h2>
-    <p>Edit <code>src/main.ts</code> — every strategy takes a params object:</p>
+    <p>Edit <code>src/main.ts</code>: every strategy takes a params object:</p>
     <pre><code>import { LaunchSniper } from './strategies/launch-sniper.js'
 
 fleet.addAgents([
