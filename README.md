@@ -250,11 +250,7 @@ A TypeScript framework plus a runnable fleet of autonomous trading agents for Ro
 
 ### Does it trade real money by default?
 
-No. The default is paper mode: fills are simulated against live Chainlink prices and live Uniswap v3 quotes, and nothing is signed. Live mode needs `HOOD_TRADERS_LIVE=1` and a valid `ROBINHOOD_CHAIN_PRIVATE_KEY` (a 32-byte hex key). If either is missing, `loadFleetConfig` returns paper mode instead of erroring.
-
-### Can I run it without a wallet?
-
-Yes. Paper mode needs no wallet, no key and no config. `npm run fleet` starts the agents and the dashboard on port 4670 against the public Robinhood Chain RPC.
+No. The default is paper mode: fills are simulated against live Chainlink prices and live Uniswap v3 quotes, and nothing is signed. Live mode needs `HOOD_TRADERS_LIVE=1` and a valid `ROBINHOOD_CHAIN_PRIVATE_KEY` (a 32-byte hex key). If either is missing, `loadFleetConfig` returns paper mode instead of erroring, so you can run it with no wallet and no key at all.
 
 ### What risk limits does it enforce, and what are the defaults?
 
