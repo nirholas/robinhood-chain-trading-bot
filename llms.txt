@@ -1,13 +1,15 @@
 # robinhood-chain-trading-bot
 
-> Open-source autonomous trading bot for Robinhood Chain. Four strategies: launch sniping, momentum, Stock Token premium/discount arbitrage, and a bring-your-own-key LLM strategist (Claude, OpenAI, Groq, or OpenRouter). Real risk caps, real signed swaps, paper mode by default, live P&L dashboard.
+> Autonomous trading agents for Robinhood Chain (chain ID 4663): launch-sniper, momentum, premium-watch and an optional LLM strategist, with a fail-closed risk engine, kill switch, SQLite decision journal and live dashboard. Paper mode by default. npm: hood-traders.
 
 robinhood-chain-trading-bot is an open-source repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 
 - [README](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md): install, usage and reference
+- [Which repository and which npm package](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#which-repository-and-which-npm-package)
 - [What it does](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#what-it-does)
+- [What it does not do](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#what-it-does-not-do)
 - [Quickstart: paper mode in 5 minutes](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#quickstart-paper-mode-in-5-minutes)
 - [Going live](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#going-live)
 - [Architecture](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#architecture)
@@ -15,6 +17,7 @@ robinhood-chain-trading-bot is an open-source repository by nirholas, part of th
 - [Configuration](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#configuration)
 - [Kill switch](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#kill-switch)
 - [Development](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#development)
+- [FAQ](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/README.md#faq)
 - [AGENTS.md](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/robinhood-chain-trading-bot/blob/HEAD/llms-full.txt): the README inlined
 

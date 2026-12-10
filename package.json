@@ -1,7 +1,7 @@
 {
   "name": "hood-traders",
   "version": "0.2.0",
-  "description": "A framework and runnable fleet of autonomous agents that trade Robinhood Chain (4663) memecoins and watch Stock Token premium/discount — real quotes, real risk caps, real signed swaps, live P&L dashboard.",
+  "description": "TypeScript framework and runnable fleet of autonomous agents for Robinhood Chain (4663): launch sniping, momentum, Stock Token premium/discount watching and an optional LLM strategist, with a fail-closed risk engine, kill switch and live dashboard. Paper mode by default.",
   "keywords": [
     "robinhood-chain",
     "trading-agent",
@@ -10,7 +10,14 @@
     "stock-tokens",
     "usdg",
     "viem",
-    "defi"
+    "defi",
+    "hoodchain",
+    "noxa",
+    "the-odyssey",
+    "chainlink",
+    "uniswap-v3",
+    "llm",
+    "paper-trading"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "author": "nirholas (https://x.com/nichxbt)",
