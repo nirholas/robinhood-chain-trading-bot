@@ -153,7 +153,7 @@ function openAiCompatibleEndpoint(provider: 'openai' | 'groq' | 'openrouter'): {
       return {
         url: 'https://openrouter.ai/api/v1/chat/completions',
         extraHeaders: {
-          'HTTP-Referer': 'https://github.com/nirholas/hood-traders',
+          'HTTP-Referer': 'https://github.com/nirholas/robinhood-chain-trading-bot',
           'X-Title': 'hood-traders',
         },
       }

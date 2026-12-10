@@ -1,6 +1,8 @@
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { liveModeWarning } from './framework/banner.js'
 import { loadFleetConfig, loadLlmConfig, loadLlmMinConfidence } from './framework/config.js'
+import { loadDotEnv } from './framework/load-env.js'
 import { Fleet } from './framework/fleet.js'
 import { LaunchSniper } from './strategies/launch-sniper.js'
 import { Momentum } from './strategies/momentum.js'
@@ -9,11 +11,12 @@ import { LlmStrategist } from './strategies/llm-strategist.js'
 import { createDashboardServer } from './server/dashboard.js'
 
 // main.ts sits at a stable one-level depth in both trees: src/main.ts (tsx,
-// dev) and dist/main.js (tsup bundle, prod) — so "one level up + dashboard"
+// dev) and dist/main.js (tsup bundle, prod), so "one level up + dashboard"
 // resolves correctly in both without guessing at bundler output shape.
 const DASHBOARD_STATIC_ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'dashboard')
 
 async function main(): Promise<void> {
+  loadDotEnv()
   const config = loadFleetConfig()
   const fleet = new Fleet(config)
 
@@ -40,10 +43,10 @@ async function main(): Promise<void> {
 
   const banner = [
     '─'.repeat(60),
-    ' hood-traders — Robinhood Chain autonomous fleet',
+    ' hood-traders: Robinhood Chain autonomous fleet',
     '─'.repeat(60),
     ` network   : ${config.network} (${config.network === 'testnet' ? 46630 : 4663})`,
-    ` mode      : ${config.mode.toUpperCase()}${config.mode === 'paper' ? ' (simulation only, no real funds move)' : ' (REAL FUNDS — swaps will be signed and broadcast)'}`,
+    ` mode      : ${config.mode.toUpperCase()}${config.mode === 'paper' ? ' (simulation only, no real funds move)' : ' (REAL FUNDS: swaps will be signed and broadcast)'}`,
     ` agents    : ${agentIds.join(', ')}`,
     ` fleet cap : $${config.fleetMaxDailySpendUsdg}/day`,
     ` dashboard : http://localhost:${config.dashboardPort}`,
@@ -53,10 +56,7 @@ async function main(): Promise<void> {
   console.log(banner)
 
   if (config.mode === 'live') {
-    console.warn(
-      '\n⚠ LIVE MODE — this process will sign and broadcast real transactions with real funds.\n' +
-        '  Risk caps are active but are not a guarantee against loss. Ctrl-C or POST /kill to halt.\n',
-    )
+    console.warn(liveModeWarning())
   }
 
   await fleet.start()
@@ -67,7 +67,7 @@ async function main(): Promise<void> {
   })
 
   const shutdown = () => {
-    console.log('\nshutting down — stopping agents, closing journal…')
+    console.log('\nshutting down: stopping agents, closing journal…')
     server.close()
     fleet.close()
     process.exit(0)

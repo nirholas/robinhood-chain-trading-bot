@@ -89,6 +89,17 @@ describe('judgeLaunch — provider dispatch', () => {
     expect(verdict.buy).toBe(false)
   })
 
+  it('identifies itself to OpenRouter with the URL of this repository', async () => {
+    const fetchMock = vi.fn(async (_url: string, _init: RequestInit) =>
+      new Response(JSON.stringify({ choices: [{ message: { content: '{"buy": false, "confidence": 0.1, "thesis": "skip"}' } }] }), { status: 200 }),
+    )
+    global.fetch = fetchMock as unknown as typeof fetch
+
+    await judgeLaunch({ provider: 'openrouter', apiKey: 'test-key' }, 'brief')
+    const headers = fetchMock.mock.calls[0]?.[1].headers as Record<string, string>
+    expect(headers['HTTP-Referer']).toBe('https://github.com/nirholas/robinhood-chain-trading-bot')
+  })
+
   it('throws a descriptive error on a non-2xx response', async () => {
     global.fetch = vi.fn(async () => new Response('model not found', { status: 404 })) as unknown as typeof fetch
     await expect(judgeLaunch({ provider: 'openai', apiKey: 'test-key' }, 'brief')).rejects.toThrow(/HOOD_LLM_MODEL/)

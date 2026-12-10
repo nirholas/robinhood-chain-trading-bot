@@ -19,8 +19,8 @@ export interface FleetConfig {
   defaultLimits: RiskLimits
 }
 
-function num(name: string, fallback: number): number {
-  const raw = process.env[name]
+function num(env: NodeJS.ProcessEnv, name: string, fallback: number): number {
+  const raw = env[name]
   if (raw === undefined || raw === '') return fallback
   const n = Number(raw)
   if (!Number.isFinite(n) || n < 0) {
@@ -29,8 +29,8 @@ function num(name: string, fallback: number): number {
   return n
 }
 
-function bool(name: string, fallback: boolean): boolean {
-  const raw = process.env[name]
+function bool(env: NodeJS.ProcessEnv, name: string, fallback: boolean): boolean {
+  const raw = env[name]
   if (raw === undefined || raw === '') return fallback
   return raw === '1' || raw.toLowerCase() === 'true' || raw.toLowerCase() === 'yes'
 }
@@ -45,7 +45,7 @@ function bool(name: string, fallback: boolean): boolean {
  */
 export function loadFleetConfig(env: NodeJS.ProcessEnv = process.env): FleetConfig {
   const network = (env.HOOD_NETWORK === 'testnet' ? 'testnet' : 'mainnet') as HoodNetwork
-  const wantLive = bool('HOOD_TRADERS_LIVE', false)
+  const wantLive = bool(env, 'HOOD_TRADERS_LIVE', false)
   const privateKey = env.ROBINHOOD_CHAIN_PRIVATE_KEY as `0x${string}` | undefined
   const hasKey = typeof privateKey === 'string' && /^0x[0-9a-fA-F]{64}$/.test(privateKey)
   const mode: Mode = wantLive && hasKey ? 'live' : 'paper'
@@ -56,16 +56,16 @@ export function loadFleetConfig(env: NodeJS.ProcessEnv = process.env): FleetConf
     mode,
     hasWallet: hasKey,
     privateKey: hasKey ? privateKey : undefined,
-    stockTokenEligible: bool('HOOD_STOCK_TOKEN_ELIGIBLE', false),
-    fleetMaxDailySpendUsdg: num('FLEET_MAX_DAILY_SPEND_USDG', 250),
-    dashboardPort: num('DASHBOARD_PORT', 4670),
+    stockTokenEligible: bool(env, 'HOOD_STOCK_TOKEN_ELIGIBLE', false),
+    fleetMaxDailySpendUsdg: num(env, 'FLEET_MAX_DAILY_SPEND_USDG', 250),
+    dashboardPort: num(env, 'DASHBOARD_PORT', 4670),
     killFile: env.KILL_FILE || './KILL',
     dbPath: env.HOOD_TRADERS_DB || './data/hood-traders.db',
     defaultLimits: {
-      maxPositionUsdg: num('AGENT_MAX_POSITION_USDG', 50),
-      maxDailySpendUsdg: num('AGENT_MAX_DAILY_SPEND_USDG', 100),
-      maxSlippageBps: num('AGENT_MAX_SLIPPAGE_BPS', 100),
-      cooldownSeconds: num('AGENT_COOLDOWN_SECONDS', 60),
+      maxPositionUsdg: num(env, 'AGENT_MAX_POSITION_USDG', 50),
+      maxDailySpendUsdg: num(env, 'AGENT_MAX_DAILY_SPEND_USDG', 100),
+      maxSlippageBps: num(env, 'AGENT_MAX_SLIPPAGE_BPS', 100),
+      cooldownSeconds: num(env, 'AGENT_COOLDOWN_SECONDS', 60),
     },
   }
 }
@@ -96,11 +96,11 @@ export function loadLlmConfig(env: NodeJS.ProcessEnv = process.env): LlmClientCo
     provider: provider as LlmProvider,
     apiKey,
     model: env.HOOD_LLM_MODEL || undefined,
-    timeoutMs: num('HOOD_LLM_TIMEOUT_MS', 9000),
+    timeoutMs: num(env, 'HOOD_LLM_TIMEOUT_MS', 9000),
   }
 }
 
 /** Minimum LLM confidence required to convert a `buy` verdict into a trade. */
 export function loadLlmMinConfidence(env: NodeJS.ProcessEnv = process.env): number {
-  return num('HOOD_LLM_MIN_CONFIDENCE', 0.6)
+  return num(env, 'HOOD_LLM_MIN_CONFIDENCE', 0.6)
 }
