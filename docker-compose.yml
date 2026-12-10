@@ -1,7 +1,7 @@
 # Runs hood-traders in PAPER mode with zero configuration. Self-contained
-# build context (this directory) — `hoodchain` resolves from npm.
+# build context (this directory). `hoodchain` resolves from npm.
 #
-#   cd hood-traders && docker compose up --build
+#   cd robinhood-chain-trading-bot && docker compose up --build
 #
 # Dashboard: http://localhost:4670
 # To go live: copy .env.example to .env, set HOOD_TRADERS_LIVE=1 and
@@ -24,6 +24,15 @@ services:
       HOOD_TRADERS_DB: /app/data/hood-traders.db
       ROBINHOOD_CHAIN_PRIVATE_KEY: ${ROBINHOOD_CHAIN_PRIVATE_KEY:-}
       HOOD_RPC_URL: ${HOOD_RPC_URL:-}
+      AGENT_MAX_POSITION_USDG: ${AGENT_MAX_POSITION_USDG:-}
+      AGENT_MAX_DAILY_SPEND_USDG: ${AGENT_MAX_DAILY_SPEND_USDG:-}
+      AGENT_MAX_SLIPPAGE_BPS: ${AGENT_MAX_SLIPPAGE_BPS:-}
+      AGENT_COOLDOWN_SECONDS: ${AGENT_COOLDOWN_SECONDS:-}
+      HOOD_LLM_PROVIDER: ${HOOD_LLM_PROVIDER:-}
+      HOOD_LLM_API_KEY: ${HOOD_LLM_API_KEY:-}
+      HOOD_LLM_MODEL: ${HOOD_LLM_MODEL:-}
+      HOOD_LLM_TIMEOUT_MS: ${HOOD_LLM_TIMEOUT_MS:-}
+      HOOD_LLM_MIN_CONFIDENCE: ${HOOD_LLM_MIN_CONFIDENCE:-}
     volumes:
       - hood-traders-data:/app/data
     restart: unless-stopped

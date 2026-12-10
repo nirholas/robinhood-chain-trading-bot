@@ -1,4 +1,4 @@
-# hood-traders — autonomous trading fleet for Robinhood Chain.
+# hood-traders: autonomous trading fleet for Robinhood Chain.
 #
 # Self-contained build: `hoodchain` resolves from npm as a normal dependency,
 # so this Dockerfile only needs this repo as its build context.

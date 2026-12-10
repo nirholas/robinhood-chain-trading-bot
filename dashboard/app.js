@@ -1,4 +1,4 @@
-// hood-traders dashboard — vanilla JS, no build step, polls the fleet API.
+// hood-traders dashboard: vanilla JS, no build step, polls the fleet API.
 
 const POLL_MS = 4000
 const openJournals = new Set()
@@ -9,7 +9,7 @@ function fmtUsd(n) {
 }
 
 function fmtTime(ts) {
-  if (!ts) return '—'
+  if (!ts) return '-'
   const d = new Date(ts)
   return d.toLocaleTimeString('en-US', { hour12: false })
 }
@@ -153,7 +153,7 @@ function renderFleetTrades(trades) {
     .slice(0, 30)
     .map(
       (t) =>
-        `<div class="journal-row kind-trade"><span class="journal-time">${fmtTime(t.ts)}</span>${t.agentId} ${t.side} ${t.tokenSymbol} — ${escapeHtml(t.reason)}${t.txHash ? ` <a href="#" title="${t.txHash}">↗ tx</a>` : ' (paper)'}</div>`,
+        `<div class="journal-row kind-trade"><span class="journal-time">${fmtTime(t.ts)}</span>${t.agentId} ${t.side} ${t.tokenSymbol}: ${escapeHtml(t.reason)}${t.txHash ? ` <a href="#" title="${t.txHash}">↗ tx</a>` : ' (paper)'}</div>`,
     )
     .join('')}</div>`
 }
@@ -200,7 +200,7 @@ async function refresh() {
     document.getElementById('summary').innerHTML = `<div class="state-block" style="grid-column: 1 / -1">
       <div class="state-icon">⚠</div>
       <div class="state-title">Can't reach the fleet API</div>
-      <div class="state-detail">${escapeHtml(err.message)} — is the hood-traders process running?</div>
+      <div class="state-detail">${escapeHtml(err.message)}. Is the hood-traders process running?</div>
     </div>`
   }
 }
