@@ -76,7 +76,7 @@
     "@types/ws": "^8.18.0",
     "tsup": "^9.0.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.9.0",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "overrides": {
