@@ -65,7 +65,7 @@
     "capture-session": "node scripts/capture-session.mjs"
   },
   "dependencies": {
-    "better-sqlite3": "^11.8.0",
+    "better-sqlite3": "^13.2.0",
     "hoodchain": "^0.1.1",
     "viem": "^2.58.10",
     "ws": "^8.23.1"
