@@ -71,7 +71,7 @@
     "ws": "^8.23.3"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.0",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
     "@types/ws": "^8.18.0",
     "tsup": "^9.0.0",
